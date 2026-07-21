@@ -1,0 +1,13 @@
+{
+  "source_repository": "zentaker/PYTHON-Tennis-Ai-Vision-v2",
+  "source_tag": "tennisai-analysis-bundle-v1.0.0",
+  "workflow_run": 29778302680,
+  "artifact_name": "stage0b-analysis-bundle-fixture",
+  "artifact_id": 8475539470,
+  "fixture_fingerprint": "b6241f26680c13774f13cc832f9ae3226f6fe9c187c6d02ba3f166c406be34bf",
+  "files": {
+    "manifest.json": "4c3727ee6589d6f9b2880481341ad9e5fca9d2caf6f6d5f467035c3701baa68f",
+    "session.json": "bad1bc84a2279f8b053a5f67d9fed43bdd97e92989b7119004379598bbba3259",
+    "rallies.json": "3bec5143da740a426f3e8bb844b727b47d8785abab2af1f14befb830c145d6b9"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "bundle_fingerprint": "b6241f26680c13774f13cc832f9ae3226f6fe9c187c6d02ba3f166c406be34bf",
+  "capabilities": [
+    "bundle_contract",
+    "source_provenance"
+  ],
+  "checksums": {
+    "rallies.json": "3bec5143da740a426f3e8bb844b727b47d8785abab2af1f14befb830c145d6b9",
+    "session.json": "bad1bc84a2279f8b053a5f67d9fed43bdd97e92989b7119004379598bbba3259"
+  },
+  "core_version": "0.1.0",
+  "created_at": "2026-07-20T00:00:00Z",
+  "files": {
+    "rallies": {
+      "allow_empty_jsonl": false,
+      "consumer": "core_bundle_and_web",
+      "media_type": "application/json",
+      "path": "rallies.json",
+      "producer": "existing_core_output",
+      "required": true,
+      "schema_version": "rallies.v1",
+      "size_bytes": 104
+    },
+    "session": {
+      "allow_empty_jsonl": false,
+      "consumer": "core_bundle_and_web",
+      "media_type": "application/json",
+      "path": "session.json",
+      "producer": "existing_core_output",
+      "required": true,
+      "schema_version": "session.v1",
+      "size_bytes": 388
+    }
+  },
+  "limitations": [
+    "runtime_analysis_not_wired",
+    "stage0b_packages_existing_outputs_only"
+  ],
+  "processing_profile": "FAST",
+  "schema_version": "analysis_bundle.v1",
+  "session_id": "fixture-session-001",
+  "source_video": {
+    "display_name": "fixture.mp4",
+    "format": "mp4",
+    "sha256": "a752bea4d15c0c4f4358898bca4649aa0f868185a231580a92147575cd09a6a9",
+    "size_bytes": 49,
+    "storage": "external"
+  },
+  "status": "complete",
+  "surface": "hard"
+}
