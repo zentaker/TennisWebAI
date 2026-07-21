@@ -1,9 +1,7 @@
 # Last result
 
-TENNISWEBAI_STAGE0A_VIEWER_SHELL_ACCEPTED
+stage0a_human_gate: CHATGPT_TENNISWEBAI_STAGE0A_FINAL_AUDIT_PASSED
 
-TENNISWEBAI_STAGE0A_INTEGRITY_PATCH_IMPLEMENTED
+stage0a_release_gate: TENNISWEBAI_STAGE0A_ACCEPTED
 
-Canonical JSON now matches Core Python behavior for ASCII, Unicode, astral characters, and deterministic key order. Bundle-relative paths are preserved, duplicate and unsafe paths are rejected, `size_bytes` is validated, and stale video object URLs are revoked with latest-selection race protection.
-
-Next gate: CHATGPT_TENNISWEBAI_STAGE0A_FINAL_AUDIT_PENDING.
+The approved Stage 0A result uses the exact repository root and Svelte 5 + SvelteKit. It consumes the frozen Analysis Bundle V1 with Python-compatible fingerprints, schema validation, checksum and size validation, safe nested paths, duplicate rejection, local-only video, stale URL cleanup, race protection, honest empty states, and a static build. It contains no backend and has not been deployed.

@@ -4,6 +4,13 @@ TennisWebAI is a browser-first viewer and tactical analytics interface for froze
 
 Stage 0A validates the approved Stage 0B fixture in the browser and presents honest `not_analyzed` empty states. There is no backend, authentication, database, inference, upload, or cloud deployment. A manually attached source video remains local to the browser and is accepted only after its name and SHA-256 match the manifest.
 
+Stage 0A is accepted:
+
+- `stage0a_human_gate: CHATGPT_TENNISWEBAI_STAGE0A_FINAL_AUDIT_PASSED`
+- `stage0a_release_gate: TENNISWEBAI_STAGE0A_ACCEPTED`
+
+The accepted release uses the exact repository root, a Python-compatible canonical fingerprint, schema/checksum/size validation, safe nested paths with duplicate rejection, stale video URL cleanup with race protection, honest empty states, and a static build. It has no backend and no deployment.
+
 ```sh
 npm ci
 npm run dev
