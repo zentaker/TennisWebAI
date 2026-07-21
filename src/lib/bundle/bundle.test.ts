@@ -2,11 +2,13 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { AnalysisBundleManifestV1, RalliesV1, SessionV1 } from './types';
-import { loadBundleFiles } from './loadLocalFiles';
+import { loadBundleFiles, normalizeBundlePath } from './loadLocalFiles';
 import { calculateBundleFingerprint, validateFingerprint } from './validateFingerprint';
 import { validateConsistency } from './validateConsistency';
 import { validateSchemas } from './validateSchemas';
 import { getOverlayCapabilities } from '$lib/visualization/overlayCapabilities';
+import { fingerprintVectors } from './fingerprintVectors';
+import { validateChecksums } from './validateChecksums';
 
 const fixture = resolve('static/fixtures/stage0b-analysis-bundle');
 async function values() {
@@ -29,14 +31,112 @@ async function files() {
 	);
 }
 
+function withPath(name: string, path: string, contents = '{}') {
+	const file = new File([contents], name);
+	Object.defineProperty(file, 'webkitRelativePath', { value: path });
+	return file;
+}
+
 describe('frozen Stage 0B bundle', () => {
 	it('validates schemas and frozen fingerprint', async () => {
 		const bundle = await values();
 		expect(validateSchemas(bundle)).toEqual([]);
-		expect(await calculateBundleFingerprint(bundle.manifest)).toBe(
-			'b6241f26680c13774f13cc832f9ae3226f6fe9c187c6d02ba3f166c406be34bf'
-		);
+		expect(await calculateBundleFingerprint(bundle.manifest)).toBe(fingerprintVectors.fixture);
 		expect(await validateFingerprint(bundle.manifest)).toBe(true);
+	});
+	it('matches Core Unicode and key-order fingerprint vectors', async () => {
+		const displayName = (await values()).manifest;
+		displayName.source_video.display_name = 'sesión_ñ_🎾.mp4';
+		expect(await calculateBundleFingerprint(displayName)).toBe(
+			fingerprintVectors.unicodeDisplayName
+		);
+		const capability = (await values()).manifest;
+		capability.capabilities.push('precisión_área_🎾');
+		expect(await calculateBundleFingerprint(capability)).toBe(fingerprintVectors.unicodeCapability);
+		const ordered = (await values()).manifest;
+		ordered.files = Object.fromEntries(Object.entries(ordered.files).reverse());
+		ordered.checksums = Object.fromEntries(Object.entries(ordered.checksums).reverse());
+		expect(await calculateBundleFingerprint(ordered)).toBe(fingerprintVectors.nestedKeyOrder);
+	});
+	it('preserves normalized nested bundle paths', () => {
+		expect(normalizeBundlePath(withPath('rally.mp4', 'bundle/clips/rally_001.mp4'))).toBe(
+			'clips/rally_001.mp4'
+		);
+		expect(normalizeBundlePath(withPath('image.jpg', 'bundle/thumbnails/rally_001.jpg'))).toBe(
+			'thumbnails/rally_001.jpg'
+		);
+		expect(normalizeBundlePath(withPath('manifest.json', 'bundle/manifest.json'))).toBe(
+			'manifest.json'
+		);
+		expect(normalizeBundlePath(withPath('file.json', 'bundle/bundle/file.json'))).toBe(
+			'bundle/file.json'
+		);
+	});
+	it('uses basename for individually selected files', () => {
+		expect(normalizeBundlePath(new File(['{}'], 'manifest.json'))).toBe('manifest.json');
+	});
+	it('rejects duplicate normalized paths', async () => {
+		await expect(
+			loadBundleFiles(
+				[withPath('session.json', 'a/session.json'), withPath('session.json', 'b/session.json')],
+				'local-directory'
+			)
+		).rejects.toMatchObject({ state: 'DUPLICATE_FILE_PATH' });
+	});
+	it.each([
+		'/bundle/manifest.json',
+		'bundle/../manifest.json',
+		'C:\\bundle\\manifest.json',
+		'bundle//manifest.json'
+	])('rejects unsafe path %s', (path) =>
+		expect(() => normalizeBundlePath(withPath('manifest.json', path))).toThrowError(
+			/Unsafe bundle file path/
+		)
+	);
+	it('validates correct sizes and checksums', async () => {
+		const bundle = await values();
+		const loaded = await files();
+		const map = new Map(
+			await Promise.all(
+				loaded
+					.filter((file) => file.name !== 'manifest.json')
+					.map(async (file) => [file.name, new Uint8Array(await file.arrayBuffer())] as const)
+			)
+		);
+		expect(await validateChecksums(bundle.manifest, map)).toEqual([]);
+	});
+	it('detects incorrect size even when checksum is correct', async () => {
+		const bundle = await values();
+		bundle.manifest.files.session.size_bytes += 1;
+		const loaded = await files();
+		const map = new Map(
+			await Promise.all(
+				loaded
+					.filter((file) => file.name !== 'manifest.json')
+					.map(async (file) => [file.name, new Uint8Array(await file.arrayBuffer())] as const)
+			)
+		);
+		expect((await validateChecksums(bundle.manifest, map)).map((issue) => issue.code)).toContain(
+			'SIZE_MISMATCH'
+		);
+	});
+	it('allows an absent optional declared file', async () => {
+		const bundle = await values();
+		bundle.manifest.files.optional = {
+			...bundle.manifest.files.session,
+			path: 'optional.json',
+			required: false,
+			size_bytes: 10
+		};
+		const loaded = await files();
+		const map = new Map(
+			await Promise.all(
+				loaded
+					.filter((file) => file.name !== 'manifest.json')
+					.map(async (file) => [file.name, new Uint8Array(await file.arrayBuffer())] as const)
+			)
+		);
+		expect(await validateChecksums(bundle.manifest, map)).toEqual([]);
 	});
 	it('loads local files with checksums and consistency', async () => {
 		const bundle = await loadBundleFiles(await files(), 'local-directory');

@@ -18,6 +18,16 @@ export async function validateChecksums(
 				message: `Required file missing: ${entry.path}`
 			});
 	}
+	for (const entry of Object.values(manifest.files)) {
+		const bytes = files.get(entry.path);
+		if (bytes && bytes.byteLength !== entry.size_bytes) {
+			issues.push({
+				code: 'SIZE_MISMATCH',
+				file: entry.path,
+				message: `Size mismatch: ${entry.path}`
+			});
+		}
+	}
 	for (const [path, expected] of Object.entries(manifest.checksums)) {
 		const bytes = files.get(path);
 		if (!bytes) {

@@ -7,16 +7,49 @@ import { validateSchemas } from './validateSchemas';
 
 const decoder = new TextDecoder();
 
+export function normalizeBundlePath(file: File): string {
+	const relativePath = file.webkitRelativePath;
+	if (!relativePath) return validatePath(file.name);
+	const normalized = relativePath.replaceAll('\\', '/');
+	if (normalized.startsWith('/') || /^[A-Za-z]:/.test(normalized)) return unsafe(relativePath);
+	const segments = normalized.split('/');
+	if (segments.length < 2) return validatePath(normalized);
+	if (segments.some((segment) => !segment || segment === '.' || segment === '..'))
+		return unsafe(relativePath);
+	return validatePath(segments.slice(1).join('/'));
+}
+
+function validatePath(path: string): string {
+	const normalized = path.replaceAll('\\', '/');
+	if (
+		!normalized ||
+		normalized.startsWith('/') ||
+		/^[A-Za-z]:/.test(normalized) ||
+		normalized.split('/').some((segment) => !segment || segment === '.' || segment === '..')
+	)
+		return unsafe(path);
+	return normalized;
+}
+
+function unsafe(path: string): never {
+	throw new BundleLoadError('UNSAFE_FILE_PATH', [
+		{ code: 'UNSAFE_FILE_PATH', file: path, message: `Unsafe bundle file path: ${path}` }
+	]);
+}
+
 export async function loadBundleFiles(
 	input: File[],
 	provenance: LoadedBundle['provenance']
 ): Promise<LoadedBundle> {
 	const files = new Map<string, Uint8Array>();
-	for (const file of input)
-		files.set(
-			(file.webkitRelativePath || file.name).split('/').pop() || file.name,
-			new Uint8Array(await file.arrayBuffer())
-		);
+	for (const file of input) {
+		const path = normalizeBundlePath(file);
+		if (files.has(path))
+			throw new BundleLoadError('DUPLICATE_FILE_PATH', [
+				{ code: 'DUPLICATE_FILE_PATH', file: path, message: `Duplicate bundle file path: ${path}` }
+			]);
+		files.set(path, new Uint8Array(await file.arrayBuffer()));
+	}
 	for (const required of ['manifest.json', 'session.json', 'rallies.json']) {
 		if (!files.has(required))
 			throw new BundleLoadError('MISSING_FILE', [

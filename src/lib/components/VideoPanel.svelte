@@ -1,8 +1,7 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import type { SourceVideoReference, VideoAttachmentState } from '$lib/bundle';
-	import { replaceObjectUrl } from '$lib/media/objectUrl';
-	import { validateVideoAttachment } from '$lib/media/videoAttachment';
+	import { createVideoSelection } from '$lib/media/videoSelection';
 	let {
 		reference,
 		attachmentState = 'NOT_ATTACHED',
@@ -13,16 +12,16 @@
 		onstate: (state: VideoAttachmentState) => void;
 	} = $props();
 	let url = $state<string | null>(null);
+	let selection = $derived(
+		reference ? createVideoSelection(reference, onstate, (value) => (url = value)) : undefined
+	);
 	async function attach(event: Event) {
 		const file = (event.currentTarget as HTMLInputElement).files?.[0];
-		if (!file || !reference) return;
-		onstate('HASHING');
-		const result = await validateVideoAttachment(file, reference);
-		onstate(result.state);
-		if (result.state === 'MATCHED') url = replaceObjectUrl(url, file);
+		if (!file || !selection) return;
+		await selection.select(file);
 	}
 	onDestroy(() => {
-		replaceObjectUrl(url);
+		selection?.destroy();
 	});
 </script>
 

@@ -1,5 +1,9 @@
 # Last result
 
-Frozen contract, approved fixture, browser validation, local video attachment gates, viewer empty states, tests, and static build completed for review.
+TENNISWEBAI_STAGE0A_VIEWER_SHELL_ACCEPTED
 
-SVELTE_MCP_UNAVAILABLE: the official Svelte CLI 0.16.4 MCP add-on does not offer Codex CLI as an agent target.
+TENNISWEBAI_STAGE0A_INTEGRITY_PATCH_IMPLEMENTED
+
+Canonical JSON now matches Core Python behavior for ASCII, Unicode, astral characters, and deterministic key order. Bundle-relative paths are preserved, duplicate and unsafe paths are rejected, `size_bytes` is validated, and stale video object URLs are revoked with latest-selection race protection.
+
+Next gate: CHATGPT_TENNISWEBAI_STAGE0A_FINAL_AUDIT_PENDING.
