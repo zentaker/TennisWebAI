@@ -1,0 +1,12 @@
+{
+	"schema_version": "analysis_bundle.v1",
+	"source_repository": "zentaker/PYTHON-Tennis-Ai-Vision-v2",
+	"source_tag": "tennisai-analysis-bundle-v1.0.0",
+	"source_commit": "1684b02a42dc15db357fa2b7d8f1af1e99329332",
+	"copied_at": "2026-07-20T00:00:00Z",
+	"files": {
+		"analysis_bundle_manifest.schema.json": "2bcfa588033668dfe91f908e43002d9308da6da44e82727cacb12751baf793da",
+		"session_v1.schema.json": "0341ab911d1a8863d622f18997af5d13ef5f05c61d79875f1215d38cc2da44a8",
+		"rallies_v1.schema.json": "eb6f5e698ac48b9178d67ca6e46135d929daae91361230185632f3b0c9bcf6e9"
+	}
+}
