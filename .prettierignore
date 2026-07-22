@@ -8,3 +8,4 @@ bun.lockb
 # Miscellaneous
 /static/
 /src/lib/contracts/analysis-bundle-v1/*.schema.json
+/src/lib/contracts/single-rally-v1/*.schema.json
