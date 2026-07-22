@@ -17,6 +17,8 @@ export function getOverlayCapabilities(manifest?: AnalysisBundleManifestV1): Ove
 		id,
 		label,
 		requiredFile,
-		enabled: paths.has(requiredFile.split(' ')[0])
+		dataAvailable: paths.has(requiredFile.split(' ')[0]),
+		implemented: false,
+		enabled: false
 	}));
 }
