@@ -6,3 +6,5 @@ export * from './validateChecksums';
 export * from './validateConsistency';
 export * from './validateFingerprint';
 export * from './validateSchemas';
+export * from './parseJsonl';
+export * from './validateSingleRally';

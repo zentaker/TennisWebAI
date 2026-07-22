@@ -12,6 +12,9 @@
 				></label
 			>{/each}
 	</div>
+	{#if capabilities.some((item) => item.dataAvailable)}<p>
+			Datos disponibles; overlay sobre video pendiente de Stage 2.
+		</p>{/if}
 </section>
 
 <style>
@@ -46,6 +49,11 @@
 	}
 	input:disabled {
 		opacity: 0.45;
+	}
+	p {
+		margin: 0 1rem 0.7rem;
+		color: var(--warning);
+		font-size: 0.72rem;
 	}
 	@media (max-width: 900px) {
 		.controls {

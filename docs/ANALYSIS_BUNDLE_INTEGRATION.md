@@ -5,3 +5,5 @@ The consumer loads the included fixture, directory inputs (`webkitdirectory` wit
 Directory loading removes only the selected root and preserves all remaining bundle-relative path segments. Normalized duplicates, absolute paths, drive letters, traversal, and unsafe segments are rejected instead of overwritten.
 
 Schemas are immutable and checked by `npm run contract:verify`. The included fixture is provenance-pinned in `FIXTURE_SOURCE.json`.
+
+The approved real fixture is additionally checked by `npm run single-rally-contract:verify` and `npm run fixture:verify`. Its `events.v1` collection maps to `event.v1` records and `ball_track.v1` maps to `ball_track_point.v1`. Malformed, empty, unsupported, or invalid JSONL records are reported with line numbers; no records are silently discarded.

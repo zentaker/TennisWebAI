@@ -11,6 +11,15 @@ Stage 0A is accepted:
 
 The accepted release uses the exact repository root, a Python-compatible canonical fingerprint, schema/checksum/size validation, safe nested paths with duplicate rejection, stale video URL cleanup with race protection, honest empty states, and a static build. It has no backend and no deployment.
 
+Stage 0B adds the first approved real single-rally bundle from Core tag `tennisai-stage1b-real-single-rally-v1.0.0`: one partial rally, 527 ball observations, ten events, real metrics, a static data timeline, and a diagnostic 2D court map. The source video remains external and local. Timeline synchronization and video overlays are intentionally deferred.
+
+Stage 0B is accepted:
+
+- `stage0b_human_gate: CHATGPT_TENNISWEBAI_STAGE0B_AUDIT_PASSED`
+- `stage0b_release_gate: TENNISWEBAI_STAGE0B_ACCEPTED`
+
+TennisWebAI now consumes the first approved real bundle and displays one rally, its timeline, court map, and metrics. Video remains local and temporary. Session persistence, managed upload, synchronization, and video overlays do not yet exist. The next stage is Session Library after its API contract is frozen and approved.
+
 ```sh
 npm ci
 npm run dev

@@ -1,0 +1,13 @@
+{
+	"source_repository": "zentaker/PYTHON-Tennis-Ai-Vision-v2",
+	"source_tag": "tennisai-stage1b-real-single-rally-v1.0.0",
+	"source_commit": "ad06b3bc77734c234012fd4990f17383ef0fc029",
+	"copied_at": "2026-07-21T00:00:00Z",
+	"files": {
+		"rally_record_v1.schema.json": "9dbe7686e4173dde5ba9df15645ce89487e68c4b998c625387dd627cdfb42e79",
+		"event_v1.schema.json": "5d21eefd16d01f8d454b9b40145f24867590f410f58bef84e3daf80208e33f38",
+		"ball_track_point_v1.schema.json": "f1d8f8d5e8ed5a87551b8620869b8d81444db4b63cccbbcac0bf108f3c873868",
+		"court_map_v1.schema.json": "102dc36fe410b78816b21058bbb386b8fc28e3aa13dab8bf3c1aa2a57c578d24",
+		"metrics_v1.schema.json": "2126e196308a69b56c7dbf8c091ee8e2a1fdf17eb6a2aaa26ff81699018bcccf"
+	}
+}

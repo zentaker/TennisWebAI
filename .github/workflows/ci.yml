@@ -2,7 +2,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, agent/web-stage0a-bundle-shell]
+    branches: [main, agent/web-stage0a-bundle-shell, agent/web-stage0b-real-single-rally]
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -12,6 +12,8 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - run: npm run contract:verify | tee contract-source-report.txt
+      - run: npm run single-rally-contract:verify | tee single-rally-contract-source-report.txt
+      - run: npm run fixture:verify | tee fixture-verification-report.txt
       - run: npm run format:check
       - run: npm run lint
       - run: npm run check
@@ -25,17 +27,20 @@ jobs:
       - run: npm run test:e2e
       - name: Collect provenance evidence
         if: always()
-        run: cp static/fixtures/stage0b-analysis-bundle/FIXTURE_SOURCE.json fixture-source-report.json
+        run: cp static/fixtures/stage1b-real-single-rally/FIXTURE_SOURCE.json fixture-source-report.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: tenniswebai-stage0a-evidence
+          name: tenniswebai-stage0b-evidence
           if-no-files-found: warn
           path: |
             test-results/stage0a-viewer.png
+            test-results/stage0b-real-rally.png
             unit-test-report.json
             playwright-report/
             contract-source-report.txt
+            single-rally-contract-source-report.txt
+            fixture-verification-report.txt
             fingerprint-compatibility-report.txt
             path-integrity-report.txt
             fixture-source-report.json

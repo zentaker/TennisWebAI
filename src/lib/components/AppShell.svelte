@@ -1,5 +1,11 @@
 <script lang="ts">
-	import { BundleLoadError, loadBundleFiles, loadIncludedFixture } from '$lib/bundle';
+	import {
+		BundleLoadError,
+		loadBundleFiles,
+		loadEmptyContractFixture,
+		loadRealSingleRallyFixture,
+		type LoadedBundle
+	} from '$lib/bundle';
 	import { createSessionState } from '$lib/state/sessionState.svelte';
 	import { createViewerState, type ViewerTab } from '$lib/state/viewerState.svelte';
 	import { getOverlayCapabilities } from '$lib/visualization/overlayCapabilities';
@@ -12,10 +18,11 @@
 	import SessionHeader from './SessionHeader.svelte';
 	import SessionOverview from './SessionOverview.svelte';
 	import VideoPanel from './VideoPanel.svelte';
+	import MetricsPanel from './MetricsPanel.svelte';
 	const sessionState = createSessionState();
 	const viewerState = createViewerState();
 	const overlays = $derived(getOverlayCapabilities(sessionState.manifest));
-	async function load(action: () => ReturnType<typeof loadIncludedFixture>) {
+	async function load(action: () => Promise<LoadedBundle>) {
 		sessionState.setLoading();
 		try {
 			sessionState.setBundle(await action());
@@ -41,7 +48,8 @@
 <SessionHeader manifest={sessionState.manifest} session={sessionState.session} />
 <BundleLoader
 	loading={sessionState.loadState === 'LOADING'}
-	onfixture={() => void load(loadIncludedFixture)}
+	onreal={() => void load(loadRealSingleRallyFixture)}
+	onempty={() => void load(loadEmptyContractFixture)}
 	onfiles={loadFiles}
 />
 {#if sessionState.loadState === 'IDLE'}<main class="welcome">
@@ -61,7 +69,13 @@
 {:else if sessionState.manifest && sessionState.session && sessionState.rallies}
 	<main class="viewer">
 		<div class="workspace">
-			<div class="panel rallies"><RallySidebar rallies={sessionState.rallies} /></div>
+			<div class="panel rallies">
+				<RallySidebar
+					rallies={sessionState.rallies}
+					selected={sessionState.selectedRallyId}
+					onselect={sessionState.selectRally}
+				/>
+			</div>
 			<div class="panel video">
 				<VideoPanel
 					reference={sessionState.manifest.source_video}
@@ -69,9 +83,25 @@
 					onstate={sessionState.setVideoAttachment}
 				/>
 			</div>
-			<div class="panel court"><CourtMapPanel /></div>
+			<div class="panel court">
+				<CourtMapPanel
+					court={sessionState.analysis?.courtMap}
+					track={sessionState.rallyTrack}
+					events={sessionState.rallyEvents}
+					alignment={sessionState.evidence?.eventTrackAlignment}
+					selected={sessionState.selectedEventId}
+				/>
+			</div>
 		</div>
-		<div class="panel timeline"><EventTimeline /></div>
+		<div class="panel timeline">
+			<EventTimeline
+				rally={sessionState.selectedRally}
+				events={sessionState.rallyEvents}
+				alignment={sessionState.evidence?.eventTrackAlignment}
+				selected={sessionState.selectedEventId}
+				onselect={sessionState.selectEvent}
+			/>
+		</div>
 		<OverlayControls capabilities={overlays} />
 		<section class="details">
 			<nav aria-label="Analysis views">
@@ -84,10 +114,20 @@
 					manifest={sessionState.manifest}
 					session={sessionState.session}
 					rallies={sessionState.rallies}
+					analysis={sessionState.analysis}
+					evidence={sessionState.evidence}
 				/>{:else if viewerState.activeTab === 'quality'}<DataQualityPanel
-					validation={{ valid: true, state: 'VALID', issues: [] }}
-				/>{:else}<div class="future">
-					Disponible en una etapa posterior. No se muestran métricas simuladas.
+					manifest={sessionState.manifest}
+					session={sessionState.session}
+					analysis={sessionState.analysis}
+					evidence={sessionState.evidence}
+				/>{:else if viewerState.activeTab === 'metrics' && sessionState.analysis}<MetricsPanel
+					metrics={sessionState.analysis.metrics}
+					track={sessionState.rallyTrack}
+				/>{:else if viewerState.activeTab === 'patterns'}<div class="future">
+					Los patrones tácticos todavía no fueron calculados.
+				</div>{:else}<div class="future">
+					Disponible después de procesar una sesión. No se muestran métricas simuladas.
 				</div>{/if}
 		</section>
 	</main>{/if}

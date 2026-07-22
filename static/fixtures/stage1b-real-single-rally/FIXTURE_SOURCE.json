@@ -1,0 +1,21 @@
+{
+  "source_repository": "zentaker/PYTHON-Tennis-Ai-Vision-v2",
+  "source_tag": "tennisai-stage1b-real-single-rally-v1.0.0",
+  "source_commit": "ad06b3bc77734c234012fd4990f17383ef0fc029",
+  "source_path": "tests/fixtures/product/real_single_rally_nivel_a2_01",
+  "bundle_fingerprint": "1c0bd683ea349b682be852d02fe7917bea181d8daad42aa97737578d8ceb8009",
+  "source_video_storage": "external",
+  "video_included": false,
+  "release_gates": ["STAGE1B_RELEASE_AUDIT_PASSED", "REAL_SINGLE_RALLY_INTEGRATION_GATE_PASSED"],
+  "bundle_files": ["manifest.json", "session.json", "rallies.json", "events.jsonl", "ball_track.jsonl", "court_map.json", "metrics.json"],
+  "evidence_files": ["REFERENCE_SOURCE.json", "alignment-report.json", "video-metadata.json", "timestamp-audit.json", "track-audit.json", "event-track-alignment.json", "calibration-audit.json", "asset-hashes.json", "validation-report.json", "track-court-preview.svg", "event-timeline.svg"],
+  "checksums": {
+    "manifest.json": "2c1d0ec79c5d5130c06948092f9db31e81ed75eba59eef3cc153c4182325a6b9",
+    "session.json": "d2c0e7a38119d3a9412ed904b114f39cae0adcf4bb75a840a5127b676c299484",
+    "rallies.json": "467c3ff0783064716ac83ef616e03328293d85de19e2a03dee13474f50247dbb",
+    "events.jsonl": "894cc0a7a077d8a8993646802d2adbb1123fa8fe33b0b13dd11f97427df9b2e8",
+    "ball_track.jsonl": "f65d2bd5cf1b080580c54a47fee4d6d67bd0bd411f6cf98f509c1f87259e0818",
+    "court_map.json": "e9179297b83831c7a1a2a98923eddfa2c7ef6fe42370eb541cb3f6ea0e14c28f",
+    "metrics.json": "e84292f39eb584db0da55545d2e54670b2c99089aeb624a387eb8b6060753b19"
+  }
+}

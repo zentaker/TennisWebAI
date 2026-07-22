@@ -1,7 +1,8 @@
 # Current state
 
-stage0a_human_gate: CHATGPT_TENNISWEBAI_STAGE0A_FINAL_AUDIT_PASSED
+TENNISWEBAI_STAGE0B_ACCEPTED
 
-stage0a_release_gate: TENNISWEBAI_STAGE0A_ACCEPTED
+- `stage0b_human_gate: CHATGPT_TENNISWEBAI_STAGE0B_AUDIT_PASSED`
+- `stage0b_release_gate: TENNISWEBAI_STAGE0B_ACCEPTED`
 
-Stage 0A is accepted for release. Stage 0B is waiting for the audited Core Stage 1B real single-rally bundle candidate.
+The first approved real bundle is consumed as one rally with timeline, map, and metrics. Video remains local and temporary. There is no session persistence, managed upload, synchronization, or video overlay.
