@@ -1,10 +1,24 @@
 <script lang="ts">
-	import type { AnalysisBundleManifestV1, RalliesV1, SessionV1 } from '$lib/bundle';
+	import type {
+		AnalysisBundleManifestV1,
+		RalliesV1,
+		SessionV1,
+		SingleRallyAnalysis,
+		SingleRallyEvidence
+	} from '$lib/bundle';
 	let {
 		manifest,
 		session,
-		rallies
-	}: { manifest: AnalysisBundleManifestV1; session: SessionV1; rallies: RalliesV1 } = $props();
+		rallies,
+		analysis,
+		evidence
+	}: {
+		manifest: AnalysisBundleManifestV1;
+		session: SessionV1;
+		rallies: RalliesV1;
+		analysis?: SingleRallyAnalysis;
+		evidence?: SingleRallyEvidence;
+	} = $props();
 </script>
 
 <div class="grid">
@@ -17,6 +31,18 @@
 		<dd>{rallies.status}</dd>
 		<dt>Rallies</dt>
 		<dd data-testid="rallies-count">{rallies.rallies.length}</dd>
+		<dt>Session ID</dt>
+		<dd>{session.session_id}</dd>
+		<dt>Rally ID</dt>
+		<dd>{analysis?.rally.rally_id ?? '—'}</dd>
+		<dt>Source</dt>
+		<dd>{manifest.source_video.display_name} · {manifest.source_video.storage}</dd>
+		<dt>Profile / surface</dt>
+		<dd>{manifest.processing_profile} / {manifest.surface}</dd>
+		<dt>Duration</dt>
+		<dd>{analysis?.metrics.duration_seconds.toFixed(3) ?? '—'} s</dd>
+		<dt>Events / observations</dt>
+		<dd>{analysis?.events.length ?? 0} / {analysis?.ballTrack.length ?? 0}</dd>
 	</dl>
 	<div>
 		<h3>Capabilities</h3>
@@ -27,7 +53,12 @@
 	<div>
 		<h3>Bundle fingerprint</h3>
 		<code>{manifest.bundle_fingerprint}</code>
-		<p class="notice">No se ejecutó análisis para esta sesión.</p>
+		<p>Core tag: {evidence?.fixtureSource?.source_tag ?? 'contract fixture'}</p>
+		<p class="notice">
+			{analysis
+				? 'Packaging complete · Analysis partial'
+				: 'No se ejecutó análisis para esta sesión.'}
+		</p>
 	</div>
 </div>
 

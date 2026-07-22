@@ -1,11 +1,13 @@
 <script lang="ts">
 	let {
 		loading,
-		onfixture,
+		onreal,
+		onempty,
 		onfiles
 	}: {
 		loading: boolean;
-		onfixture: () => void;
+		onreal: () => void;
+		onempty: () => void;
 		onfiles: (files: File[], source: 'local-directory' | 'drag-and-drop') => void;
 	} = $props();
 	function chosen(event: Event) {
@@ -25,9 +27,13 @@
 	ondragover={(e) => e.preventDefault()}
 	ondrop={dropped}
 >
-	<button onclick={onfixture} disabled={loading}
-		>{loading ? 'Validando…' : 'Load included fixture'}</button
+	<button onclick={onreal} disabled={loading}
+		>{loading ? 'Validando…' : 'Cargar rally real aprobado'}</button
 	>
+	<button class="secondary" onclick={onempty} disabled={loading}
+		>Cargar fixture contractual vacía</button
+	>
+	<small>Core tag: tennisai-stage1b-real-single-rally-v1.0.0</small>
 	<label
 		>Seleccionar bundle local <input
 			aria-label="Select local bundle directory"
@@ -73,5 +79,14 @@
 	span {
 		color: var(--text-secondary);
 		font-size: 0.78rem;
+	}
+	.secondary {
+		background: transparent;
+		color: var(--accent);
+		border: 1px solid var(--border);
+	}
+	small {
+		color: var(--text-secondary);
+		font-size: 0.68rem;
 	}
 </style>

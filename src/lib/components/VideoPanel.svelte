@@ -40,8 +40,14 @@
 			><track kind="captions" srclang="en" label="No captions available" /></video
 		>{:else}<div class="placeholder">
 			<strong>Source video · {attachmentState}</strong>
+			{#if reference}<small
+					>Video esperado: {reference.display_name}<br />SHA esperado: {reference.sha256}</small
+				>{/if}
 			<p>El video fuente es externo y no está adjunto.</p>
 		</div>{/if}
+	{#if attachmentState === 'MATCHED'}<p class="matched">
+			Video adjunto correctamente. La sincronización temporal se implementará en Stage 1.
+		</p>{/if}
 </section>
 
 <style>
@@ -80,6 +86,17 @@
 	}
 	.placeholder p {
 		margin: 0.35rem 0;
+	}
+	.placeholder small {
+		max-width: 28rem;
+		overflow-wrap: anywhere;
+		font-size: 0.65rem;
+	}
+	.matched {
+		position: absolute;
+		margin: -2rem 1rem 0;
+		color: var(--success);
+		font-size: 0.7rem;
 	}
 	video {
 		width: 100%;
