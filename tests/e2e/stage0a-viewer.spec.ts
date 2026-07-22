@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 test('renders the honest Stage 0A viewer evidence', async ({ page }) => {
 	await page.goto('/');
-	await page.getByRole('button', { name: 'Load included fixture' }).click();
+	await page.getByRole('button', { name: 'Cargar fixture contractual vacía' }).click();
 	await expect(page.getByText('Bundle VALID')).toBeVisible();
 	await expect(page.getByTestId('packaging-status')).toHaveText('complete');
 	await expect(page.getByTestId('session-status')).toHaveText('not_analyzed');
