@@ -1,7 +1,7 @@
 # Web roadmap
 
 - 0A Frozen Bundle Consumer and Viewer Shell — accepted (`TENNISWEBAI_STAGE0A_ACCEPTED`)
-- 0B Real Single Rally Bundle Integration — waiting for audited Core Stage 1B candidate
+- 0B Real Single Rally Bundle Integration — ready for review with the audited Core Stage 1B candidate
 - 1 Video and Timeline Synchronization
 - 2 Ball and Event Canvas Overlays
 - 3 Interactive SVG Court Map

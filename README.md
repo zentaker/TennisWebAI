@@ -11,6 +11,8 @@ Stage 0A is accepted:
 
 The accepted release uses the exact repository root, a Python-compatible canonical fingerprint, schema/checksum/size validation, safe nested paths with duplicate rejection, stale video URL cleanup with race protection, honest empty states, and a static build. It has no backend and no deployment.
 
+Stage 0B adds the first approved real single-rally bundle from Core tag `tennisai-stage1b-real-single-rally-v1.0.0`: one partial rally, 527 ball observations, ten events, real metrics, a static data timeline, and a diagnostic 2D court map. The source video remains external and local. Timeline synchronization and video overlays are intentionally deferred.
+
 ```sh
 npm ci
 npm run dev
