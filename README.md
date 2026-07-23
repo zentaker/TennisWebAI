@@ -20,10 +20,13 @@ Stage 0B is accepted:
 
 TennisWebAI now consumes the first approved real bundle and displays one rally, its timeline, court map, and metrics. Video remains local and temporary. Session persistence, managed upload, synchronization, and video overlays do not yet exist. The next stage is Session Library after its API contract is frozen and approved.
 
+Stage 0C adds `/sessions`, `/sessions/new`, and `/sessions/[sessionId]` using the frozen Session API V1. The browser calculates SHA-256 in chunks, uploads directly through a temporary presigned URL, confirms storage, and reopens persisted media with a fresh URL. The Session Platform owns PostgreSQL and MinIO; TennisWebAI remains a static SPA with no backend. The Stage 0B viewer is preserved at `/viewer`.
+
 ```sh
 npm ci
 npm run dev
 npm run contract:verify
+npm run session-api-contract:verify
 npm run test:all
 npm run build
 npm run preview

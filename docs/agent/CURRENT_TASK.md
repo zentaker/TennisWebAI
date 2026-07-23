@@ -1,3 +1,3 @@
 # Current task
 
-Stage 0B is accepted. Prepare Session Library only after the Session Platform API contract is frozen and approved. Do not design endpoints, create incompatible mocks, or implement managed upload, persistence, synchronization, or video overlays before that contract arrives.
+Audit Stage 0C against frozen Session API V1. Do not change the API, add endpoints, implement an analysis worker, deploy, or declare Stage 0C accepted before `CHATGPT_TENNISWEBAI_STAGE0C_AUDIT`.
