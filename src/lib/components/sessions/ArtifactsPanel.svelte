@@ -1,0 +1,40 @@
+<script lang="ts">
+	import type { Artifact } from '$lib/session-api/types';
+	let { artifacts }: { artifacts: Artifact[] } = $props();
+	let expanded = $state(false);
+</script>
+
+<section>
+	<h2>Artifacts</h2>
+	{#if artifacts.length === 0}<p>No existen artifacts de análisis.</p>{:else}<ul>
+			{#each artifacts as artifact}<li>
+					<strong>{artifact.kind}</strong> · {artifact.media_type} · {artifact.size_bytes.toLocaleString()}
+					bytes
+				</li>{/each}
+		</ul>
+		<button class="technical" onclick={() => (expanded = !expanded)}
+			>Panel técnico {expanded ? '−' : '+'}</button
+		>{#if expanded}<ul>
+				{#each artifacts as artifact}<li><code>{artifact.object_key}</code></li>{/each}
+			</ul>{/if}{/if}
+</section>
+
+<style>
+	section {
+		padding: 1rem;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: 0.7rem;
+	}
+	h2 {
+		margin-top: 0;
+	}
+	.technical {
+		background: transparent;
+		color: var(--text-secondary);
+		padding: 0;
+	}
+	code {
+		font-size: 0.75rem;
+	}
+</style>

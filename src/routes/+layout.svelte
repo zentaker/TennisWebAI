@@ -1,5 +1,6 @@
 <script lang="ts">
 	import favicon from '$lib/assets/favicon.svg';
+	import PlatformStatusBanner from '$lib/components/sessions/PlatformStatusBanner.svelte';
 
 	let { children } = $props();
 </script>
@@ -7,6 +8,15 @@
 <svelte:head>
 	<link rel="icon" href={favicon} />
 </svelte:head>
+
+<header class="product-nav">
+	<a class="brand" href="/sessions">TennisWebAI</a>
+	<nav aria-label="Navegación principal">
+		<a href="/sessions">Sesiones</a>
+		<a href="/viewer">Visor de bundles</a>
+	</nav>
+</header>
+<PlatformStatusBanner />
 
 {@render children()}
 
@@ -56,6 +66,27 @@
 	:global(label:focus-within) {
 		outline: 2px solid var(--focus-ring);
 		outline-offset: 2px;
+	}
+	.product-nav {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.8rem clamp(1rem, 4vw, 3rem);
+		border-bottom: 1px solid var(--border);
+		background: rgb(8 16 21 / 90%);
+	}
+	.product-nav a {
+		color: var(--text-primary);
+		text-decoration: none;
+	}
+	.product-nav nav {
+		display: flex;
+		gap: 1rem;
+	}
+	.brand {
+		font-weight: 850;
+		color: var(--accent) !important;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		*,
