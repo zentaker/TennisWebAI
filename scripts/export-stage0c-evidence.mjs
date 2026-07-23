@@ -25,10 +25,10 @@ const grep = (pattern) => {
 const personalPaths = grep('/Users/')
 	.split('\n')
 	.filter(
-	(line) =>
-		line &&
-		!line.startsWith('scripts/export-stage0c-evidence.mjs:') &&
-		!line.includes("not.toContain('/Users/')") &&
+		(line) =>
+			line &&
+			!line.startsWith('scripts/export-stage0c-evidence.mjs:') &&
+			!line.includes("not.toContain('/Users/')") &&
 			!line.includes('RUN_SESSION_PLATFORM_LOCAL.md')
 	);
 if (personalPaths.length) throw new Error('Personal path detected');
