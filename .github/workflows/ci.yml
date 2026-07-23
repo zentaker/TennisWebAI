@@ -12,11 +12,15 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24, cache: npm }
       - run: npm ci
+      - run: bash scripts/verify-pipefail.sh
       - run: npm run contract:verify | tee contract-source-report.txt
       - run: npm run single-rally-contract:verify | tee single-rally-contract-source-report.txt
       - run: npm run session-api-contract:verify | tee session-api-contract-source-report.txt
@@ -72,6 +76,9 @@ jobs:
   session-platform-live-contract:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -106,7 +113,9 @@ jobs:
           done
           exit 1
       - name: Run real Session Platform contract
-        run: npx playwright test --config playwright.live.config.ts | tee live-contract-report.txt
+        run: |
+          set -o pipefail
+          npx playwright test --config playwright.live.config.ts 2>&1 | tee live-contract-report.txt
       - name: Clean Session Platform
         if: always()
         run: docker compose -f core-session-platform/infrastructure/session-platform/compose.yml down -v
@@ -117,4 +126,5 @@ jobs:
           if-no-files-found: warn
           path: |
             live-contract-report.txt
+            test-results/live-contract-summary.json
             playwright-live-report/
