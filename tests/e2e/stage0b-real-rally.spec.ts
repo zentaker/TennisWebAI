@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 test('renders the approved real rally without video frames', async ({ page }) => {
-	await page.goto('/');
+	await page.goto('/viewer');
 	await page.getByRole('button', { name: 'Cargar rally real aprobado' }).click();
 	await expect(page.getByText('Bundle VALID')).toBeVisible();
 	await expect(

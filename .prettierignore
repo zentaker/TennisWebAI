@@ -9,3 +9,5 @@ bun.lockb
 /static/
 /src/lib/contracts/analysis-bundle-v1/*.schema.json
 /src/lib/contracts/single-rally-v1/*.schema.json
+/src/lib/contracts/session-api-v1/session_api_v1.openapi.json
+/src/lib/contracts/session-api-v1/SESSION_API_SOURCE.json

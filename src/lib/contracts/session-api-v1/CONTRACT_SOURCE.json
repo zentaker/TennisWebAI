@@ -1,0 +1,31 @@
+{
+	"source_repository": "zentaker/PYTHON-Tennis-Ai-Vision-v2",
+	"source_tag": "tennisai-session-platform-v1.0.0",
+	"source_tag_target": "b3703003fe2aa23f8703097b0dc155c7825f5363",
+	"openapi_source_path": "config/platform/session_api_v1.openapi.json",
+	"openapi_sha256": "1747670500014598e6d18f5130e8c7f341323f4fe15f96559d9c5da0550f346b",
+	"api_source_commit": "d599e468f618d798916432b0f68ddb527969c80a",
+	"gate": "SESSION_PLATFORM_API_V1_FROZEN",
+	"paths": [
+		"/api/v1/sessions",
+		"/api/v1/sessions/{session_id}",
+		"/api/v1/sessions/{session_id}/analysis-runs",
+		"/api/v1/sessions/{session_id}/artifacts",
+		"/api/v1/sessions/{session_id}/media",
+		"/api/v1/sessions/{session_id}/uploads",
+		"/api/v1/sessions/{session_id}/uploads/{video_id}/complete",
+		"/healthz"
+	],
+	"operation_ids": [
+		"healthCheck",
+		"createSession",
+		"listSessions",
+		"getSession",
+		"initiateVideoUpload",
+		"completeVideoUpload",
+		"getSessionMedia",
+		"listAnalysisRuns",
+		"listArtifacts"
+	],
+	"copied_at": "2026-07-22T17:30:00Z"
+}
