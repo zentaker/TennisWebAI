@@ -4,6 +4,14 @@ Stage 0C consumes the frozen Session API V1 from Core tag `tennisai-session-plat
 
 The static Svelte 5 SPA provides a persistent session library, direct managed browser uploads, honest health/offline behavior, automatic temporary media reopening, and runs/artifacts panels. PostgreSQL, MinIO, and FastAPI remain in Core; no backend, worker, analysis, inference, or deployment was added to Web. The Stage 0B bundle viewer remains available at `/viewer`.
 
-State: `TENNISWEBAI_STAGE0C_SESSION_LIBRARY_READY_FOR_REVIEW`.
+Gates and patch state:
 
-Pending gate: `CHATGPT_TENNISWEBAI_STAGE0C_AUDIT`.
+- `TENNISWEBAI_STAGE0C_ARCHITECTURE_ACCEPTED`
+- `TENNISWEBAI_STAGE0C_UI_ACCEPTED`
+- `TENNISWEBAI_STAGE0C_FALSE_POSITIVE_CI_PATCH_IMPLEMENTED`
+- `TENNISWEBAI_STAGE0C_UPLOAD_RETRY_PATCH_IMPLEMENTED`
+- `TENNISWEBAI_STAGE0C_AUDIT_PENDING_FINAL_REVIEW`
+
+The live job is fail-closed under `pipefail`; evidence is derived from Vitest, Playwright, live summaries, contract metadata, and static repository checks rather than hardcoded claims.
+
+Pending gate: `CHATGPT_TENNISWEBAI_STAGE0C_FINAL_AUDIT`.

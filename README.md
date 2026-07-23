@@ -22,6 +22,8 @@ TennisWebAI now consumes the first approved real bundle and displays one rally, 
 
 Stage 0C adds `/sessions`, `/sessions/new`, and `/sessions/[sessionId]` using the frozen Session API V1. The browser calculates SHA-256 in chunks, uploads directly through a temporary presigned URL, confirms storage, and reopens persisted media with a fresh URL. The Session Platform owns PostgreSQL and MinIO; TennisWebAI remains a static SPA with no backend. The Stage 0B viewer is preserved at `/viewer`.
 
+The fail-closed audit patch preserves Playwright failures through `tee`, aligns `PUBLIC_MAX_VIDEO_BYTES` with the Core local default of `2000000000`, and retries only the failed upload operation without duplicating sessions or source videos. The server remains the final size authority.
+
 ```sh
 npm ci
 npm run dev

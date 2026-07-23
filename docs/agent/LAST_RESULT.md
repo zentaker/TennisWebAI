@@ -11,4 +11,12 @@ Stage 0C now lists, creates, uploads, persists, and reopens sessions through the
 
 State: `TENNISWEBAI_STAGE0C_SESSION_LIBRARY_READY_FOR_REVIEW`.
 
-Next gate: `CHATGPT_TENNISWEBAI_STAGE0C_AUDIT`.
+The false-positive CI path is closed with `pipefail`. The upload workflow now retries hashing, creation, initiate, PUT, completion, or verification independently; it prevents duplicate sessions and aligns the Web default limit to Core at `2000000000` bytes. Evidence reports are derived rather than asserted.
+
+- `TENNISWEBAI_STAGE0C_ARCHITECTURE_ACCEPTED`
+- `TENNISWEBAI_STAGE0C_UI_ACCEPTED`
+- `TENNISWEBAI_STAGE0C_FALSE_POSITIVE_CI_PATCH_IMPLEMENTED`
+- `TENNISWEBAI_STAGE0C_UPLOAD_RETRY_PATCH_IMPLEMENTED`
+- `TENNISWEBAI_STAGE0C_AUDIT_PENDING_FINAL_REVIEW`
+
+Next gate: `CHATGPT_TENNISWEBAI_STAGE0C_FINAL_AUDIT`.
