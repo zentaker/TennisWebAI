@@ -24,6 +24,14 @@ Stage 0C adds `/sessions`, `/sessions/new`, and `/sessions/[sessionId]` using th
 
 The fail-closed audit patch preserves Playwright failures through `tee`, aligns `PUBLIC_MAX_VIDEO_BYTES` with the Core local default of `2000000000`, and retries only the failed upload operation without duplicating sessions or source videos. The server remains the final size authority.
 
+Stage 0C is accepted:
+
+- `stage0c_final_audit_gate: CHATGPT_TENNISWEBAI_STAGE0C_FINAL_AUDIT_PASSED`
+- `stage0c_release_gate: TENNISWEBAI_STAGE0C_ACCEPTED`
+- `managed_session_flow_gate: TENNISWEBAI_MANAGED_SESSION_FLOW_GATE_PASSED`
+
+The accepted static Web release keeps presigned upload and temporary media URLs out of persistence, retrieves stored video automatically, loads media/runs/artifacts independently, and preserves the Stage 0B viewer when the platform is offline. PostgreSQL and MinIO belong to external Core. Evidence: 60 unit tests, 5 mocked Playwright tests, and 1 fail-closed live Playwright test; zero videos, secrets, Web backend, inference, GPU, cloud calls, or spend.
+
 ```sh
 npm ci
 npm run dev

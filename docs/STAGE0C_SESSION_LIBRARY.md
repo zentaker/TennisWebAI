@@ -10,8 +10,13 @@ Gates and patch state:
 - `TENNISWEBAI_STAGE0C_UI_ACCEPTED`
 - `TENNISWEBAI_STAGE0C_FALSE_POSITIVE_CI_PATCH_IMPLEMENTED`
 - `TENNISWEBAI_STAGE0C_UPLOAD_RETRY_PATCH_IMPLEMENTED`
-- `TENNISWEBAI_STAGE0C_AUDIT_PENDING_FINAL_REVIEW`
 
 The live job is fail-closed under `pipefail`; evidence is derived from Vitest, Playwright, live summaries, contract metadata, and static repository checks rather than hardcoded claims.
 
-Pending gate: `CHATGPT_TENNISWEBAI_STAGE0C_FINAL_AUDIT`.
+Final acceptance:
+
+- `stage0c_final_audit_gate: CHATGPT_TENNISWEBAI_STAGE0C_FINAL_AUDIT_PASSED`
+- `stage0c_release_gate: TENNISWEBAI_STAGE0C_ACCEPTED`
+- `managed_session_flow_gate: TENNISWEBAI_MANAGED_SESSION_FLOW_GATE_PASSED`
+
+Validated evidence: 60 unit tests, 5 mocked Playwright tests, 1 live Playwright test, and a fail-closed live contract. The accepted release contains zero videos, secrets, Web backend, inference, GPU/cloud calls, or spend.

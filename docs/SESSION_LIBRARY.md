@@ -5,3 +5,5 @@
 `UPLOADED` means the video is stored, not analyzed. Empty runs and artifacts never produce invented rallies, metrics, events, speed, spin, or patterns.
 
 Media, analysis runs, and artifacts load independently. A runs or artifacts failure therefore cannot prevent a stored video from receiving its temporary media URL.
+
+Stage 0C acceptance covers persistent session creation, automatic video reopening, offline-safe bundle viewing, and honest analysis state. Upload and download URLs remain memory-only.

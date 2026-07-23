@@ -1,3 +1,3 @@
 # Current task
 
-Perform the final Stage 0C audit after the fail-closed live-contract and operation-specific retry patch. Do not change Session API V1, add endpoints, implement an analysis worker, deploy, or declare Stage 0C accepted before `CHATGPT_TENNISWEBAI_STAGE0C_FINAL_AUDIT`.
+Stage 0C is accepted. Wait for TennisAI Core Stage 2B to freeze the analysis-job orchestration and worker contract. Do not invent start, progress, cancellation, or retry operations in Web.
