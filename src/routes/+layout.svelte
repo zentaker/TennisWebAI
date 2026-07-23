@@ -1,5 +1,6 @@
 <script lang="ts">
 	import favicon from '$lib/assets/favicon.svg';
+	import { resolve } from '$app/paths';
 	import PlatformStatusBanner from '$lib/components/sessions/PlatformStatusBanner.svelte';
 
 	let { children } = $props();
@@ -10,10 +11,10 @@
 </svelte:head>
 
 <header class="product-nav">
-	<a class="brand" href="/sessions">TennisWebAI</a>
+	<a class="brand" href={resolve('/sessions')}>TennisWebAI</a>
 	<nav aria-label="Navegación principal">
-		<a href="/sessions">Sesiones</a>
-		<a href="/viewer">Visor de bundles</a>
+		<a href={resolve('/sessions')}>Sesiones</a>
+		<a href={resolve('/viewer')}>Visor de bundles</a>
 	</nav>
 </header>
 <PlatformStatusBanner />

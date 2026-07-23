@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { onDestroy } from 'svelte';
 	import { sessionApi } from '$lib/session-api/client';
 	import { hashFile } from '$lib/session-api/hash/hashFile';
@@ -91,7 +92,7 @@
 		upload.complete();
 		file = null;
 		sha256 = '';
-		await goto(`/sessions/${session.id}`);
+		await goto(resolve('/sessions/[sessionId]', { sessionId: session.id }));
 	}
 
 	async function retryUpload() {
@@ -108,7 +109,7 @@
 		upload.complete();
 		file = null;
 		sha256 = '';
-		await goto(`/sessions/${createdSessionId}`);
+		await goto(resolve('/sessions/[sessionId]', { sessionId: createdSessionId }));
 	}
 
 	onDestroy(() => {
@@ -119,7 +120,7 @@
 </script>
 
 <main>
-	<a href="/sessions">← Mis sesiones</a>
+	<a href={resolve('/sessions')}>← Mis sesiones</a>
 	<p class="eyebrow">Paso {step} de 5</p>
 	<h1>Nueva sesión</h1>
 	<ol>

@@ -1,9 +1,9 @@
 import type { MediaResponse } from './types';
 
 export class SessionMediaState {
-	media = $state<MediaResponse | null>(null);
-	loading = $state(false);
-	error = $state('');
+	media: MediaResponse | null = null;
+	loading = false;
+	error = '';
 	private refreshed = false;
 
 	async load(loader: () => Promise<MediaResponse>) {

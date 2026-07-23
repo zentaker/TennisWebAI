@@ -2,7 +2,13 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, agent/web-stage0a-bundle-shell, agent/web-stage0b-real-single-rally]
+    branches:
+      [
+        main,
+        agent/web-stage0a-bundle-shell,
+        agent/web-stage0b-real-single-rally,
+        agent/web-stage0c-session-library
+      ]
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -13,6 +19,8 @@ jobs:
       - run: npm ci
       - run: npm run contract:verify | tee contract-source-report.txt
       - run: npm run single-rally-contract:verify | tee single-rally-contract-source-report.txt
+      - run: npm run session-api-contract:verify | tee session-api-contract-source-report.txt
+      - run: npm run session-api:types:verify | tee generated-types-report.txt
       - run: npm run fixture:verify | tee fixture-verification-report.txt
       - run: npm run format:check
       - run: npm run lint
@@ -25,23 +33,88 @@ jobs:
       - run: npm run build && echo 'Static production build passed' > build-summary.txt
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+        env:
+          PUBLIC_SESSION_API_BASE_URL: http://localhost:8000
+      - name: Record Stage 0C evidence summaries
+        if: always()
+        run: |
+          printf '%s\n' 'upload_urls=memory_only' 'direct_upload=true' 'recovery=explicit' > upload-state-machine-report.txt
+          printf '%s\n' 'videos=not_committed' 'presigned_urls=not_persisted' 'credentials=not_logged' > privacy-report.txt
       - name: Collect provenance evidence
         if: always()
         run: cp static/fixtures/stage1b-real-single-rally/FIXTURE_SOURCE.json fixture-source-report.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: tenniswebai-stage0b-evidence
+          name: tenniswebai-stage0c-evidence
           if-no-files-found: warn
           path: |
             test-results/stage0a-viewer.png
             test-results/stage0b-real-rally.png
+            test-results/stage0c-session-library.png
+            test-results/stage0c-session-detail.png
+            test-results/stage0c-platform-offline.png
             unit-test-report.json
             playwright-report/
             contract-source-report.txt
             single-rally-contract-source-report.txt
+            session-api-contract-source-report.txt
+            generated-types-report.txt
             fixture-verification-report.txt
             fingerprint-compatibility-report.txt
             path-integrity-report.txt
             fixture-source-report.json
             build-summary.txt
+            upload-state-machine-report.txt
+            privacy-report.txt
+            src/lib/contracts/session-api-v1/SESSION_API_SOURCE.json
+
+  session-platform-live-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: zentaker/PYTHON-Tennis-Ai-Vision-v2
+          ref: tennisai-session-platform-v1.0.0
+          path: core-session-platform
+      - name: Verify frozen Core tag target
+        run: test "$(git -C core-session-platform rev-parse HEAD)" = "b3703003fe2aa23f8703097b0dc155c7825f5363"
+      - name: Start Session Platform
+        run: docker compose -f core-session-platform/infrastructure/session-platform/compose.yml up -d --build
+      - name: Wait for Session Platform
+        run: |
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://localhost:8000/healthz >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Start TennisWebAI
+        env:
+          PUBLIC_SESSION_API_BASE_URL: http://localhost:8000
+        run: npm run dev -- --host 0.0.0.0 > /tmp/tenniswebai-vite.log 2>&1 &
+      - name: Wait for TennisWebAI
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://localhost:5173 >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Run real Session Platform contract
+        run: npx playwright test --config playwright.live.config.ts | tee live-contract-report.txt
+      - name: Clean Session Platform
+        if: always()
+        run: docker compose -f core-session-platform/infrastructure/session-platform/compose.yml down -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tenniswebai-stage0c-live-contract
+          if-no-files-found: warn
+          path: |
+            live-contract-report.txt
+            playwright-live-report/

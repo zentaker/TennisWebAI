@@ -30,7 +30,7 @@ export class UploadMachine {
 			this.error = 'UPLOAD_RECOVERY_NOT_AVAILABLE_IN_SESSION_API_V1';
 			return false;
 		}
-		if (new Date(this.presigned.expires_at).getTime() <= Date.now()) {
+		if (Date.parse(this.presigned.expires_at) <= Date.now()) {
 			this.clearSensitiveState();
 			this.phase = 'recovery-unavailable';
 			this.error = 'UPLOAD_RECOVERY_NOT_AVAILABLE_IN_SESSION_API_V1';

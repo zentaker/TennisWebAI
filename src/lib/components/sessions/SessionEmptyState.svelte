@@ -1,7 +1,11 @@
+<script lang="ts">
+	import { resolve } from '$app/paths';
+</script>
+
 <section>
 	<h2>Todavía no hay sesiones</h2>
 	<p>Crea una sesión para guardar un video mediante la Session Platform.</p>
-	<a href="/sessions/new">Nueva sesión</a>
+	<a href={resolve('/sessions/new')}>Nueva sesión</a>
 </section>
 
 <style>

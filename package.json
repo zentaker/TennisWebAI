@@ -16,13 +16,16 @@
 		"test:unit": "vitest run",
 		"test": "npm run test:unit -- --run && npm run test:e2e",
 		"test:e2e": "playwright test",
-		"test:all": "npm run contract:verify && npm run single-rally-contract:verify && npm run fixture:verify && npm run lint && npm run check && npm run test:unit && npm run build && npm run test:e2e",
+		"test:all": "npm run contract:verify && npm run single-rally-contract:verify && npm run session-api-contract:verify && npm run session-api:types:verify && npm run fixture:verify && npm run format:check && npm run lint && npm run check && npm run test:unit && npm run build && npm run test:e2e",
 		"contract:verify": "node scripts/verify-contract-source.mjs",
 		"single-rally-contract:verify": "node scripts/verify-single-rally-contract.mjs",
 		"fixture:verify": "node scripts/verify-fixture.mjs",
 		"session-api-contract:verify": "node scripts/verify-session-api-contract.mjs",
 		"session-api:generate": "node scripts/generate-session-api-types.mjs",
-		"session-api:types:verify": "node scripts/generate-session-api-types.mjs --verify"
+		"session-api:types:verify": "node scripts/generate-session-api-types.mjs --verify",
+		"platform:check": "node scripts/check-session-platform.mjs",
+		"test:session-library": "vitest run src/lib/session-api",
+		"test:e2e:stage0c": "playwright test tests/e2e/stage0c-session-library.spec.ts"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
@@ -43,7 +46,7 @@
 		"prettier-plugin-svelte": "^4.1.0",
 		"svelte": "^5.56.1",
 		"svelte-check": "^4.6.0",
-		"typescript": "^6.0.3",
+		"typescript": "^5.9.3",
 		"typescript-eslint": "^8.60.1",
 		"vite": "^8.0.16",
 		"vitest": "^4.1.8"

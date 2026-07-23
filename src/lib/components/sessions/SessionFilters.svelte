@@ -24,7 +24,7 @@
 					status: (event.currentTarget.value || undefined) as SessionStatus | undefined,
 					cursor: undefined
 				})}
-			><option value="">Todos</option>{#each statuses as status}<option value={status}
+			><option value="">Todos</option>{#each statuses as status (status)}<option value={status}
 					>{status}</option
 				>{/each}</select
 		></label

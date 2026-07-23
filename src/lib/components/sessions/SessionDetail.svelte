@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { resolve } from '$app/paths';
 	import { sessionApi } from '$lib/session-api/client';
 	import { SessionMediaState } from '$lib/session-api/media';
 	import {
@@ -19,6 +20,7 @@
 		loading = $state(true),
 		error = $state('');
 	const mediaState = new SessionMediaState();
+	let media = $state(mediaState.media);
 	async function load() {
 		loading = true;
 		error = '';
@@ -28,8 +30,10 @@
 				sessionApi.listAnalysisRuns(sessionId),
 				sessionApi.listArtifacts(sessionId)
 			]);
-			if (MEDIA_SESSION_STATUSES.has(session.status) && session.video)
+			if (MEDIA_SESSION_STATUSES.has(session.status) && session.video) {
 				await mediaState.load(() => sessionApi.getSessionMedia(sessionId));
+				media = mediaState.media;
+			}
 		} catch {
 			error = 'No se pudo abrir la sesión.';
 		} finally {
@@ -38,6 +42,7 @@
 	}
 	async function refreshMedia() {
 		await mediaState.refreshOnce(() => sessionApi.getSessionMedia(sessionId));
+		media = mediaState.media;
 	}
 	onMount(() => {
 		void load();
@@ -46,9 +51,9 @@
 </script>
 
 <main>
-	<a href="/sessions">← Mis sesiones</a>{#if loading}<p>Cargando sesión…</p>{:else if error}<p
-			class="error"
-		>
+	<a href={resolve('/sessions')}>← Mis sesiones</a>{#if loading}<p>
+			Cargando sesión…
+		</p>{:else if error}<p class="error">
 			{error}
 		</p>
 		<button onclick={load}>Reintentar</button>{:else if session}<header>
@@ -58,7 +63,7 @@
 		<div class="grid">
 			<SessionMetadataPanel {session} /><StoredVideoPanel
 				{session}
-				media={mediaState.media}
+				{media}
 				onexpired={refreshMedia}
 			/><AnalysisRunsPanel {runs} /><ArtifactsPanel {artifacts} />
 		</div>

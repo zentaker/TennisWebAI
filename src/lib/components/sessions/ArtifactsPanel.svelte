@@ -7,7 +7,7 @@
 <section>
 	<h2>Artifacts</h2>
 	{#if artifacts.length === 0}<p>No existen artifacts de análisis.</p>{:else}<ul>
-			{#each artifacts as artifact}<li>
+			{#each artifacts as artifact (artifact.id)}<li>
 					<strong>{artifact.kind}</strong> · {artifact.media_type} · {artifact.size_bytes.toLocaleString()}
 					bytes
 				</li>{/each}
@@ -15,7 +15,9 @@
 		<button class="technical" onclick={() => (expanded = !expanded)}
 			>Panel técnico {expanded ? '−' : '+'}</button
 		>{#if expanded}<ul>
-				{#each artifacts as artifact}<li><code>{artifact.object_key}</code></li>{/each}
+				{#each artifacts as artifact (artifact.id)}<li>
+						<code>{artifact.object_key}</code>
+					</li>{/each}
 			</ul>{/if}{/if}
 </section>
 

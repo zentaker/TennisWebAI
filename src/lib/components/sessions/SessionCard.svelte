@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Session } from '$lib/session-api/types';
+	import { resolve } from '$app/paths';
 	import SessionStatusBadge from './SessionStatusBadge.svelte';
 	let { session }: { session: Session } = $props();
 	const formatBytes = (value: number) => `${(value / 1024 / 1024).toFixed(1)} MB`;
@@ -7,7 +8,9 @@
 
 <article>
 	<div class="top">
-		<h2><a href={`/sessions/${session.id}`}>{session.title}</a></h2>
+		<h2>
+			<a href={resolve('/sessions/[sessionId]', { sessionId: session.id })}>{session.title}</a>
+		</h2>
 		<SessionStatusBadge status={session.status} />
 	</div>
 	<dl>

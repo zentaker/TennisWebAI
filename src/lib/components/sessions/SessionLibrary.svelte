@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { resolve } from '$app/paths';
 	import { sessionApi } from '$lib/session-api/client';
 	import { sessionApiState as state } from '$lib/session-api/sessionApiState.svelte';
 	import type { SessionFilters as Filters } from '$lib/session-api/types';
@@ -42,7 +43,7 @@
 			<p class="eyebrow">Session Platform</p>
 			<h1>Mis sesiones</h1>
 		</div>
-		<a class="primary" href="/sessions/new">Nueva sesión</a>
+		<a class="primary" href={resolve('/sessions/new')}>Nueva sesión</a>
 	</header>
 	<div class="toolbar">
 		<SessionFilters filters={state.filters} onchange={filtersChanged} /><button onclick={load}
