@@ -1,12 +1,14 @@
 <script lang="ts">
 	import type { Artifact } from '$lib/session-api/types';
-	let { artifacts }: { artifacts: Artifact[] } = $props();
+	let { artifacts, error = '' }: { artifacts: Artifact[]; error?: string } = $props();
 	let expanded = $state(false);
 </script>
 
 <section>
 	<h2>Artifacts</h2>
-	{#if artifacts.length === 0}<p>No existen artifacts de análisis.</p>{:else}<ul>
+	{#if error}<p class="error">{error}</p>{:else if artifacts.length === 0}<p>
+			No existen artifacts de análisis.
+		</p>{:else}<ul>
 			{#each artifacts as artifact (artifact.id)}<li>
 					<strong>{artifact.kind}</strong> · {artifact.media_type} · {artifact.size_bytes.toLocaleString()}
 					bytes
@@ -38,5 +40,8 @@
 	}
 	code {
 		font-size: 0.75rem;
+	}
+	.error {
+		color: var(--error);
 	}
 </style>

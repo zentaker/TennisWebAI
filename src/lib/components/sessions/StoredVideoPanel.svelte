@@ -3,8 +3,14 @@
 	let {
 		session,
 		media,
+		error = '',
 		onexpired
-	}: { session: Session; media: MediaResponse | null; onexpired: () => void } = $props();
+	}: {
+		session: Session;
+		media: MediaResponse | null;
+		error?: string;
+		onexpired: () => void;
+	} = $props();
 </script>
 
 <section>
@@ -15,8 +21,10 @@
 		<p>Integridad: <strong>{session.video.integrity_status}</strong></p>
 		{#if session.video.sha256}<p>
 				SHA-256: <code>{session.video.sha256.slice(0, 12)}…{session.video.sha256.slice(-8)}</code>
-			</p>{/if}{#if media}<video controls src={media.download_url} onerror={onexpired}
-				><track kind="captions" /></video
+			</p>{/if}{#if error}<p class="error">{error}</p>{/if}{#if media}<video
+				controls
+				src={media.download_url}
+				onerror={onexpired}><track kind="captions" /></video
 			>{:else}<p>Solicitando URL temporal…</p>{/if}{:else}<p>
 			Esta sesión todavía no tiene video.
 		</p>{/if}
@@ -39,5 +47,8 @@
 	}
 	code {
 		color: var(--accent);
+	}
+	.error {
+		color: var(--error);
 	}
 </style>

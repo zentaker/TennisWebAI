@@ -7,6 +7,7 @@
 		MEDIA_SESSION_STATUSES,
 		type AnalysisRun,
 		type Artifact,
+		type MediaResponse,
 		type Session
 	} from '$lib/session-api/types';
 	import SessionMetadataPanel from './SessionMetadataPanel.svelte';
@@ -17,32 +18,52 @@
 	let session = $state<Session | null>(null),
 		runs = $state<AnalysisRun[]>([]),
 		artifacts = $state<Artifact[]>([]),
+		media = $state<MediaResponse | null>(null),
 		loading = $state(true),
-		error = $state('');
+		error = $state(''),
+		mediaError = $state(''),
+		runsError = $state(''),
+		artifactsError = $state('');
 	const mediaState = new SessionMediaState();
-	let media = $state(mediaState.media);
+
 	async function load() {
 		loading = true;
 		error = '';
 		try {
 			session = await sessionApi.getSession(sessionId);
-			[runs, artifacts] = await Promise.all([
-				sessionApi.listAnalysisRuns(sessionId),
-				sessionApi.listArtifacts(sessionId)
-			]);
-			if (MEDIA_SESSION_STATUSES.has(session.status) && session.video) {
-				await mediaState.load(() => sessionApi.getSessionMedia(sessionId));
-				media = mediaState.media;
-			}
+			await Promise.all([loadMedia(), loadRuns(), loadArtifacts()]);
 		} catch {
 			error = 'No se pudo abrir la sesión.';
 		} finally {
 			loading = false;
 		}
 	}
+	async function loadMedia() {
+		if (!session || !session.video || !MEDIA_SESSION_STATUSES.has(session.status)) return;
+		mediaError = '';
+		await mediaState.load(() => sessionApi.getSessionMedia(sessionId));
+		media = mediaState.media;
+		if (!media) mediaError = 'No se pudo solicitar el video almacenado.';
+	}
+	async function loadRuns() {
+		runsError = '';
+		try {
+			runs = await sessionApi.listAnalysisRuns(sessionId);
+		} catch {
+			runsError = 'No se pudieron cargar las ejecuciones de análisis.';
+		}
+	}
+	async function loadArtifacts() {
+		artifactsError = '';
+		try {
+			artifacts = await sessionApi.listArtifacts(sessionId);
+		} catch {
+			artifactsError = 'No se pudieron cargar los artifacts.';
+		}
+	}
 	async function refreshMedia() {
 		await mediaState.refreshOnce(() => sessionApi.getSessionMedia(sessionId));
-		media = mediaState.media;
+		if (mediaState.media) media = mediaState.media;
 	}
 	onMount(() => {
 		void load();
@@ -51,12 +72,11 @@
 </script>
 
 <main>
-	<a href={resolve('/sessions')}>← Mis sesiones</a>{#if loading}<p>
-			Cargando sesión…
-		</p>{:else if error}<p class="error">
-			{error}
-		</p>
-		<button onclick={load}>Reintentar</button>{:else if session}<header>
+	<a href={resolve('/sessions')}>← Mis sesiones</a>
+	{#if loading}<p>Cargando sesión…</p>
+	{:else if error}<p class="error">{error}</p>
+		<button onclick={load}>Reintentar</button>
+	{:else if session}<header>
 			<p class="eyebrow">Sesión persistida</p>
 			<h1>{session.title}</h1>
 		</header>
@@ -64,21 +84,24 @@
 			<SessionMetadataPanel {session} /><StoredVideoPanel
 				{session}
 				{media}
+				error={mediaError}
 				onexpired={refreshMedia}
-			/><AnalysisRunsPanel {runs} /><ArtifactsPanel {artifacts} />
+			/><AnalysisRunsPanel {runs} error={runsError} /><ArtifactsPanel
+				{artifacts}
+				error={artifactsError}
+			/>
 		</div>
 		{#if session.status === 'UPLOADED'}<p class="notice">
 				Video almacenado. El procesamiento automático estará disponible cuando se conecte el worker.
 			</p>{/if}
-		{#if session.status === 'UPLOADING'}
-			<section class="recovery">
+		{#if session.status === 'UPLOADING'}<section class="recovery">
 				<strong>UPLOAD_RECOVERY_NOT_AVAILABLE_IN_SESSION_API_V1</strong>
 				<p>
 					La sesión conserva su registro, pero Session API V1 todavía no permite renovar o cancelar
 					este upload. Esta recuperación se añadirá en un stage posterior.
 				</p>
-			</section>
-		{/if}{/if}
+			</section>{/if}
+	{/if}
 </main>
 
 <style>

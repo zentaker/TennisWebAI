@@ -1,11 +1,13 @@
 <script lang="ts">
 	import type { AnalysisRun } from '$lib/session-api/types';
-	let { runs }: { runs: AnalysisRun[] } = $props();
+	let { runs, error = '' }: { runs: AnalysisRun[]; error?: string } = $props();
 </script>
 
 <section>
 	<h2>Analysis runs</h2>
-	{#if runs.length === 0}<p>No existen ejecuciones de análisis.</p>{:else}<ul>
+	{#if error}<p class="error">{error}</p>{:else if runs.length === 0}<p>
+			No existen ejecuciones de análisis.
+		</p>{:else}<ul>
 			{#each runs as run (run.id)}<li>
 					<strong>{run.status}</strong> · {run.processing_profile} · {new Date(
 						run.created_at
@@ -28,5 +30,8 @@
 	code {
 		font-size: 0.8rem;
 		color: var(--accent);
+	}
+	.error {
+		color: var(--error);
 	}
 </style>
