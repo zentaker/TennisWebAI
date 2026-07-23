@@ -39,11 +39,8 @@ jobs:
       - run: npm run test:e2e
         env:
           PUBLIC_SESSION_API_BASE_URL: http://localhost:8000
-      - name: Record Stage 0C evidence summaries
-        if: always()
-        run: |
-          printf '%s\n' 'upload_urls=memory_only' 'direct_upload=true' 'recovery=explicit' > upload-state-machine-report.txt
-          printf '%s\n' 'videos=not_committed' 'presigned_urls=not_persisted' 'credentials=not_logged' > privacy-report.txt
+      - name: Export derived Stage 0C evidence
+        run: node scripts/export-stage0c-evidence.mjs --main
       - name: Collect provenance evidence
         if: always()
         run: cp static/fixtures/stage1b-real-single-rally/FIXTURE_SOURCE.json fixture-source-report.json
@@ -69,8 +66,10 @@ jobs:
             path-integrity-report.txt
             fixture-source-report.json
             build-summary.txt
-            upload-state-machine-report.txt
-            privacy-report.txt
+            mocked-playwright-report.json
+            upload-state-machine-report.json
+            privacy-report.json
+            stage0c-audit-summary.json
             src/lib/contracts/session-api-v1/SESSION_API_SOURCE.json
 
   session-platform-live-contract:
@@ -116,6 +115,9 @@ jobs:
         run: |
           set -o pipefail
           npx playwright test --config playwright.live.config.ts 2>&1 | tee live-contract-report.txt
+      - name: Export fail-closed live evidence
+        if: always()
+        run: node scripts/export-stage0c-evidence.mjs --live
       - name: Clean Session Platform
         if: always()
         run: docker compose -f core-session-platform/infrastructure/session-platform/compose.yml down -v
@@ -126,5 +128,6 @@ jobs:
           if-no-files-found: warn
           path: |
             live-contract-report.txt
+            live-playwright-report.json
             test-results/live-contract-summary.json
             playwright-live-report/

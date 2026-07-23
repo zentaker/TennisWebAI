@@ -1,6 +1,13 @@
 node_modules
 coverage/
 playwright-report/
+playwright-live-report/
+unit-test-report.json
+mocked-playwright-report.json
+live-playwright-report.json
+upload-state-machine-report.json
+privacy-report.json
+stage0c-audit-summary.json
 
 # Output
 .output

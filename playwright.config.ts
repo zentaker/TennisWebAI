@@ -9,5 +9,8 @@ export default defineConfig({
 	},
 	testDir: 'tests/e2e',
 	use: { baseURL: 'http://localhost:4173' },
-	reporter: [['html', { outputFolder: 'playwright-report', open: 'never' }]]
+	reporter: [
+		['html', { outputFolder: 'playwright-report', open: 'never' }],
+		['json', { outputFile: 'mocked-playwright-report.json' }]
+	]
 });
